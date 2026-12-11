@@ -1,0 +1,12 @@
+Copyright (c) 2026 Extractmet Private Limited (incubated at IIT Madras Research Park).
+All rights reserved.
+
+This software is provided as an engineering demonstration and advisory prototype.
+It is not certified for safety-related use and does not replace plant protection
+systems, operating procedures or qualified engineering judgement.  Redistribution
+or commercial use requires written permission from Extractmet Private Limited.
+
+Third-party components are used under their own licences: three.js (MIT), plotly.js (MIT), Vite (MIT). Backend: FastAPI (MIT), Starlette
+(BSD-3), Uvicorn (BSD-3), Pydantic (MIT), NumPy (BSD-3), SciPy (BSD-3), pandas
+(BSD-3), scikit-learn (BSD-3), joblib (BSD-3), PyYAML (MIT), OSQP (Apache-2.0),
+python-multipart (Apache-2.0), openpyxl (MIT), websockets (BSD-3).

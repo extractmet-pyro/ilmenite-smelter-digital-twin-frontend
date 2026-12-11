@@ -1,0 +1,11 @@
+:root, [data-theme="dark"] {
+  --bg: #0b1119; --panel: #121b26; --panel2: #172231; --line: #243246; --text: #e6edf5; --muted: #8fa1b6;
+  --accent: #ff9f43; --accent2: #36c2ff; --good: #2ecc71; --warn: #f1c40f; --bad: #ff5c5c; --crit: #ff2d55;
+  --slag: #f39c3d; --metal: #c8d0da; --gas: #7fd1ff; --lining: #8e7cc3; --refr: #b07a5a;
+  --shadow: 0 2px 12px rgba(0,0,0,.35); --plot-bg: #121b26; --plot-grid: #223044;
+}
+[data-theme="light"] {
+  --bg: #eef2f6; --panel: #ffffff; --panel2: #f5f8fb; --line: #d3dce6; --text: #16202c; --muted: #5a6b7d;
+  --accent: #d9731a; --accent2: #0a7fc2; --good: #1e9e57; --warn: #b8930a; --bad: #d63b3b; --crit: #c0002a;
+  --shadow: 0 2px 10px rgba(20,40,60,.12); --plot-bg: #ffffff; --plot-grid: #e3e9ef;
+}

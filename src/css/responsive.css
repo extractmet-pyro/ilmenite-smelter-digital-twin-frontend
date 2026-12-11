@@ -1,0 +1,5 @@
+@media (max-width: 1300px) { .g6 { grid-template-columns: repeat(3, minmax(0,1fr)); } .g4 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 980px) {
+  #shell { grid-template-columns: 1fr; } #sidebar { display: none; } #sidebar.open { display: block; position: fixed; top: 52px; bottom: 26px; left: 0; width: 240px; z-index: 40; }
+  .g2, .g3, .g4, .g6 { grid-template-columns: 1fr; } .span2, .span3, .span4 { grid-column: auto; } .hide-sm { display: none; }
+}

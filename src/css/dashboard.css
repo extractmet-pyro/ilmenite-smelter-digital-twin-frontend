@@ -1,0 +1,35 @@
+.grid { display: grid; gap: 12px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g6 { grid-template-columns: repeat(6, minmax(0,1fr)); }
+.span2 { grid-column: span 2; } .span3 { grid-column: span 3; } .span4 { grid-column: span 4; } .spanall { grid-column: 1 / -1; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 9px; box-shadow: var(--shadow); padding: 10px 12px; min-width: 0; }
+.card h3 { margin: 0 0 8px; font-size: 12.5px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.card h3 .tag { text-transform: none; letter-spacing: 0; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 9px; padding: 9px 11px; position: relative; overflow: hidden; }
+.kpi::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--accent2); }
+.kpi.good::before { background: var(--good); } .kpi.warn::before { background: var(--warn); } .kpi.bad::before { background: var(--bad); }
+.kpi .lbl { color: var(--muted); font-size: 11px; } .kpi .val { font-size: 21px; font-weight: 700; margin-top: 2px; }
+.kpi .unit { font-size: 11px; color: var(--muted); margin-left: 3px; font-weight: 400; } .kpi .sub { font-size: 10.5px; color: var(--muted); }
+table.tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
+table.tbl th { text-align: left; color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--line); padding: 5px 6px; position: sticky; top: 0; background: var(--panel); }
+table.tbl td { padding: 4px 6px; border-bottom: 1px solid var(--line); } table.tbl td.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.tbl tr:hover td { background: var(--panel2); }
+.tbl-wrap { max-height: 360px; overflow: auto; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.form { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px 12px; }
+.form .f { display: flex; flex-direction: column; gap: 3px; }
+.pill { display: inline-block; padding: 1px 7px; border-radius: 9px; font-size: 10.5px; border: 1px solid var(--line); }
+.pill.ok { color: var(--good); border-color: var(--good); } .pill.bad { color: var(--bad); border-color: var(--bad); } .pill.warn { color: var(--warn); border-color: var(--warn); }
+.pill.crit { background: var(--crit); color: #fff; border-color: var(--crit); }
+.sev-critical { color: var(--crit); font-weight: 700; } .sev-high { color: var(--bad); font-weight: 600; } .sev-medium { color: var(--warn); } .sev-low { color: var(--muted); }
+.explain { background: var(--panel2); border: 1px dashed var(--line); border-radius: 7px; padding: 8px 10px; }
+.explain li { margin: 2px 0; }
+.three-wrap { position: relative; height: calc(100vh - 170px); min-height: 480px; border-radius: 9px; overflow: hidden; border: 1px solid var(--line); background: radial-gradient(circle at 50% 35%, #1d2a3a, #070b10); }
+.three-ui { position: absolute; top: 10px; left: 10px; display: flex; flex-direction: column; gap: 6px; background: rgba(10,16,24,.82); padding: 10px; border-radius: 8px; border: 1px solid var(--line); max-width: 250px; font-size: 12px; }
+.three-info { position: absolute; top: 10px; right: 10px; width: 300px; background: rgba(10,16,24,.88); padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); font-size: 12px; max-height: 70%; overflow: auto; }
+.three-legend { position: absolute; bottom: 10px; left: 10px; background: rgba(10,16,24,.82); padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); font-size: 11px; }
+.three-note { position: absolute; bottom: 10px; right: 10px; color: #9fb0c3; font-size: 10.5px; background: rgba(10,16,24,.7); padding: 4px 8px; border-radius: 6px; }
+.svgbox { width: 100%; overflow: auto; } .svgbox svg { width: 100%; height: auto; display: block; }
+.progress { height: 6px; background: var(--panel2); border-radius: 3px; overflow: hidden; } .progress > div { height: 100%; background: var(--accent2); transition: width .3s; }
+.help h2 { font-size: 15px; margin: 16px 0 6px; } .help p, .help li { color: var(--text); max-width: 1000px; }

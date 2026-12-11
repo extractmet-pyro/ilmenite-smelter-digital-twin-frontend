@@ -1,0 +1,16 @@
+# Render Blueprint - frontend (static site). Verify current Render syntax before use.
+services:
+  - type: web
+    name: ilmenite-smelter-frontend
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: VITE_API_BASE_URL
+        sync: false      # e.g. https://ilmenite-smelter-backend.onrender.com  (public - no secrets)
+      - key: NODE_VERSION
+        value: "22"
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
