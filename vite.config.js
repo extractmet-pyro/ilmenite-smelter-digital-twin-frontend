@@ -1,12 +1,13 @@
-import { defineConfig } from "vite";
+import { defineConfig } from 'vite';
 
 export default defineConfig({
+  base: './',
+  server: { port: 5173, host: true },
   build: {
-    target: "es2020",
+    outDir: 'dist',
+    chunkSizeWarningLimit: 6000,
     sourcemap: false,
-    chunkSizeWarningLimit: 1500,
-    rollupOptions: { output: { manualChunks: { three: ["three"], echarts: ["echarts"] } } },
+    rollupOptions: { output: { manualChunks: (id) => (id.includes('plotly') ? 'plotly' : id.includes('node_modules/three') ? 'three' : undefined) } },
   },
-  server: { port: 5173 },
-  test: { environment: "jsdom", include: ["tests/unit/**/*.test.js"] },
+  define: { __BUILD_TIME__: JSON.stringify(new Date().toISOString()) },
 });

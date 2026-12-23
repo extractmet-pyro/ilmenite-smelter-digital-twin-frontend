@@ -1,24 +1,21 @@
 {
-  "name": "flash-smelting-furnace-digital-twin-frontend",
-  "version": "1.1.0",
+  "name": "ilmenite-smelter-digital-twin-frontend",
+  "version": "1.0.0",
   "private": true,
+  "description": "ILMENITE-SMELT AI operator desk: HTML/CSS/JS + Three.js + Plotly frontend for the ilmenite smelter digital twin",
   "type": "module",
-  "description": "Operator desk (HTML/CSS/JS + Three.js + ECharts) for the copper flash smelting furnace digital twin - advisory only, synthetic demo data",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview --port 4173",
-    "test": "vitest run",
-    "lint": "node scripts/lint.mjs"
+    "test": "node --test tests/format.test.js"
   },
   "dependencies": {
-    "echarts": "5.5.1",
-    "three": "0.170.0"
+    "plotly.js-dist-min": "4.3.1",
+    "three": "0.187.0"
   },
   "devDependencies": {
-    "jsdom": "25.0.1",
-    "vite": "5.4.11",
-    "vitest": "2.1.8"
+    "vite": "8.4.2"
   },
-  "engines": { "node": ">=18.18" }
+  "engines": { "node": ">=20" }
 }
