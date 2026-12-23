@@ -1,22 +1,40 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' http: https: ws: wss:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-eval'; worker-src 'self' blob:" />
-  <title>ILMENITE-SMELT AI · Operator Desk</title>
-  <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' http://localhost:8000 http://127.0.0.1:8000 https:; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'" />
+  <title>FSF Digital Twin — Operator Desk</title>
+  <link rel="icon" href="/favicon.svg" />
+  <script src="/config.js"></script>
 </head>
 <body>
-  <div id="app">
-    <header id="navbar"></header>
-    <div id="shell">
-      <nav id="sidebar" aria-label="Main navigation"></nav>
-      <main id="page" tabindex="-1"><div class="loading">Loading operator desk…</div></main>
+  <header id="banner">
+    <div class="brand"><span class="logo">◆</span><div><b>Flash Smelting Furnace Digital Twin</b><small>Copper concentrate → Cu–Fe–S matte · process simulator · advisory supervisory control</small></div></div>
+    <div class="badges">
+      <span class="badge warn" id="b-data">SIMULATED · SYNTHETIC DEMO DATA</span>
+      <span class="badge info" id="b-mode">ADVISORY ONLY · NO PLANT WRITE</span>
+      <span class="badge" id="b-conn">API: …</span>
+      <span class="badge" id="b-clock">t = 0.00 h</span>
+      <button id="btn-login" class="btn small">Log in</button>
     </div>
-    <footer id="statusbar"></footer>
-  </div>
-  <div id="toasts" aria-live="polite"></div>
+  </header>
+  <nav id="nav"></nav>
+  <main id="view"><div class="loading">Loading…</div></main>
+  <footer id="statusbar">
+    <div class="simctl">
+      <button class="btn small" data-act="step">Step ▸</button>
+      <button class="btn small" data-act="step10">Step ×10</button>
+      <button class="btn small ok" data-act="run">Run ▶</button>
+      <button class="btn small" data-act="pause">Pause ❚❚</button>
+      <button class="btn small" data-act="reset">Reset ⟲</button>
+      <label>speed <select id="sim-speed"><option>1</option><option selected>2</option><option>5</option><option>10</option></select> steps/s</label>
+    </div>
+    <div id="status-msg" class="muted">—</div>
+    <div class="muted" id="status-session"></div>
+  </footer>
+  <div id="modal" class="modal hidden"></div>
+  <div id="toast"></div>
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>

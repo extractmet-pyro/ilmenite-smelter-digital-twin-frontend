@@ -1,16 +1,27 @@
-# Render Blueprint - frontend (static site). Verify current Render syntax before use.
+# Render Blueprint - frontend static site (Vite build). Set VITE_API_BASE_URL to the backend URL.
 services:
   - type: web
-    name: ilmenite-smelter-frontend
+    name: fsf-twin-frontend
     runtime: static
+    rootDir: .
     buildCommand: npm ci && npm run build
-    staticPublishPath: ./dist
+    staticPublishPath: dist
     envVars:
-      - key: VITE_API_BASE_URL
-        sync: false      # e.g. https://ilmenite-smelter-backend.onrender.com  (public - no secrets)
+      - key: VITE_API_BASE_URL       # e.g. https://fsf-twin-backend.onrender.com
+        sync: false
       - key: NODE_VERSION
-        value: "22"
+        value: 20.18.1
     headers:
       - path: /*
         name: X-Content-Type-Options
         value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: no-referrer
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

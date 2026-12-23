@@ -1,0 +1,23 @@
+{
+ "session": "sim-545f465a44",
+ "steps": 240,
+ "errors": {
+  "overview": [],
+  "flowsheet": [],
+  "furnace3d": [],
+  "schematic": [],
+  "dynamic": [],
+  "alarms": [],
+  "steady": [],
+  "materials": [],
+  "shaft": [],
+  "settler": [],
+  "heat": [],
+  "thermo": [],
+  "estimation": [],
+  "ml": [],
+  "mpc": [],
+  "scenarios": [],
+  "admin": []
+ }
+}

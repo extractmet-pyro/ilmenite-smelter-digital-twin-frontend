@@ -1,31 +1,39 @@
-# ILMENITE-SMELT AI — Frontend (operator desk)
+# Flash Smelting Furnace Digital Twin — Operator Desk (frontend)
 
-HTML5 / CSS3 / JavaScript ES modules + **Three.js** (3D furnace) + **Plotly.js** (engineering charts), built with **Vite**. Hash-based routing (deep links work on any static host). No physics is duplicated in the browser: every value is rendered from the versioned backend API (`/api/v1`) and WebSocket telemetry (`/ws/v1/telemetry`, polling fallback).
+HTML/CSS/JavaScript single-page application with **Three.js** (3D furnace cutaway) and **ECharts** (trends, balances, Sankey diagrams), built with Vite. Talks to `flash-smelting-furnace-digital-twin-backend` over REST and Server-Sent Events.
 
-## Pages (28)
+> SYNTHETIC DEMO DATA · ADVISORY ONLY · no plant write path.
 
-1 Executive dashboard · 2 Live 3D furnace · 2b Smelter schematic (big picture) · 3 Process flowsheet · 4 Furnace configuration & capacity (3/15/30/40 MW presets, editable geometry) · 5 Raw material manager · 6 Static model / charge calculation · 7 Dynamic simulation · 7b Final inputs & outputs · 8 Mass balance · 9 Energy balance & Sankey · 10 Slag chemistry & quality · 11 Metal chemistry · 12 Slag properties & maps · 12b Thermodynamics & kinetics · 13 Electrical / arc · 14 Freeze-lining monitor · 15 Cooling · 16 Off-gas & emissions · 17 Machine learning · 18 Hybrid model & estimator · 19 MPC control centre · 20 Process optimisation · 21 Tapping · 22 Alarms & diagnostics · 23 Historical analysis · 23b Validation & literature · 24 Help & administration.
+## Views
 
-## Local development
+| Group | Views |
+|---|---|
+| Operate | Overview · Plant flowsheet (bigger picture) · 3D furnace + capacity configurator · Furnace schematic (regions, dimensions, linings) · Dynamic simulation (10 trend panels, operator inputs, events, lab results) · Alarms & diagnostics |
+| Process engineering | Steady state & inverse (stream compositions and weights, balances, energy, sweeps) · Materials & blending (lots, mineral expansion, LP blend, CSV/XLSX import) · Reaction shaft (particle T/conversion by size) · Settler & tapping · Heat transfer & refractory · Thermochemistry (extents, activities, potentials, properties, provenance) |
+| Supervisory / AI | State estimation (EKF ±2σ, innovations, observability, reconciliation, calibration) · ML soft sensors (registry, baselines, intervals, importance) · Advisory MPC (recommendation, predictions, constraints, accept/reject, benchmark) · Scenarios & optimisation (library, tornado, trade-off) |
+| System | Health, units, roles, key equations, tag dictionary, limitations, audit |
+
+## Quick start
 
 ```bash
 npm ci
-cp .env.example .env          # VITE_API_BASE_URL=http://localhost:8000
-npm run dev                   # http://localhost:5173
-npm test                      # unit tests (node:test)
-npm run build                 # production build in ./dist
-npx vite preview --port 4173  # serve the build
-python tests/e2e_smoke.py     # Playwright smoke over all 28 pages (backend must be running)
+cp .env.example .env            # VITE_API_BASE_URL=http://localhost:8000
+npm run dev                     # http://localhost:5173
+npm run lint && npm test && npm run build
 ```
 
-The backend URL can also be changed at run time in *Help & administration* (stored in the browser).
+Runtime override of the backend URL without rebuilding: edit `public/config.js` (`window.FSF_CONFIG.apiBase`).
 
-## Deploy on Render (static site)
+End-to-end check and screenshots (backend + `npm run preview` running): `python tests/e2e/e2e_screens.py --steps 240` → `docs/screenshots/`.
 
-`render.yaml`: build `npm ci && npm run build`, publish `./dist`, set `VITE_API_BASE_URL` to the backend HTTPS URL, then rebuild. `VITE_*` variables are public — never place secrets in them.
+Deployment on Render (static site): **docs/Deployment_Guide.md**.
 
-## 3D model notes
+## Literature calibration (release 1.1)
 
-Procedural geometry (no external assets). Geometry comes from `/api/v1/config`; bath levels, electrode position, arc length, zonal lining/refractory fields, cooling duty and tap status from `/api/v1/state`. Arc flicker and particles are illustrative animations; wall colours are computed fields (not CFD). A 2D schematic is the fallback when WebGL is unavailable. Resources are disposed on page change and the frame rate is capped.
+Constants and the base case are checked against published plant, laboratory and model data: `docs/Literature_Calibration.md`, the *Literature calibration* view, and `GET /api/v1/calibration/literature`. Three parameters (magnetite rate, matte–slag heat transfer, residence times) have no public data and must be fitted on site. See `CHANGELOG.md`.
 
-© 2026 Extractmet Private Limited (incubated at IIT Madras Research Park). See LICENSE.
+## Access (password-free by default)
+
+`AUTH_MODE=open` (default) — no login screen; everyone gets `OPEN_ACCESS_ROLE` (default `admin`). Anyone with the URL can operate the simulator, so use it for synthetic-data demos.
+`AUTH_MODE=login` — usernames and passwords from `DEMO_USERS` (`user:password:role,...`).
+Check the mode: `GET /api/v1/auth/config`.
